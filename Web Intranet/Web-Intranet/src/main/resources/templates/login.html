@@ -4,15 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flexos   </title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
     <div class="container">
         <div class="form-box" id="login-form">
-            <form action="">
+            <div th:if="${errorMessage}" style="color: red; margin-bottom: 10px;">
+                 <p th:text="${errorMessage}"></p>
+            </div>
+            <form th:action="@{/login}" method="post">
                 <h2> Login </h2>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="password" name="password" placeholder="Password" required>
+                <input type="email" name="username" placeholder="email" required>
+                <input type="password" name="password" placeholder="assword" required>
                 <button type="submit" name="login">Login</button>
                 <p>Don't have an account? <a href="#">Register</p>
             </form>
