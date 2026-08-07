@@ -28,7 +28,10 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	runtimeOnly 'com.h2database:h2'
+<<<<<<< HEAD
 	implementation 'org.springframework.boot:spring-boot-starter-security'
+=======
+>>>>>>> ed6933dfe74efafeea520fb23b27a7db2b330007
 }
 
 tasks.named('test') {
