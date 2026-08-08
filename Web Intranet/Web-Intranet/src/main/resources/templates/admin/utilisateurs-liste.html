@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilisateurs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-left">
+            <p class="navbar-brand">Flexos</p>
+            <a class="nav-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+            <a class="nav-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+        </div>
+    </div>
+    <div class="navbar">
+        <h1 class="list">Liste des utilisateurs</h1>
+    </div>
+
+    <div class="page-content">
+        <table class="user-table">
+            <tr>
+                <th>Nom</th><th>Prénom</th><th>Email</th><th>Statut</th>
+            </tr>
+            <tr th:each="u : ${utilisateurs}">
+                <td th:text="${u.nom}"></td>
+                <td th:text="${u.prenom}"></td>
+                <td th:text="${u.email}"></td>
+                <td>
+                    <span class="status-badge"
+                          th:classappend="${u.statu == 'actif'} ? 'status-actif' : 'status-desactive'"
+                          th:text="${u.statu}"></span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

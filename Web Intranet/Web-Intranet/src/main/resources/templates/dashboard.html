@@ -1,7 +1,22 @@
 <!DOCTYPE html>
-<html>
-<head><title>Dashboard</title></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
-    <h1>Connexion réussie !</h1>
+    <div class="navbar">
+        <div class="navbar-left">
+            <p class="navbar-brand">Flexos</p>
+            <a class="nav-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+            <a class="nav-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <h2>Bienvenue</h2>
+        <p>Connexion réussie.</p>
+    </div>
 </body>
 </html>

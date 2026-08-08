@@ -1,0 +1,72 @@
+package Web.Intranet.Controller;
+
+import Web.Intranet.model.Role;
+import Web.Intranet.model.Utilisateur;
+import Web.Intranet.repository.RoleRepository;
+import Web.Intranet.repository.UtilisateurRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
+import java.util.Set;
+
+
+@Controller
+@RequestMapping("/admin/utilisateurs")
+
+
+
+public class UtilisateurController {
+    private final UtilisateurRepository utilisateurRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UtilisateurController(UtilisateurRepository utilisateurRepository,RoleRepository roleRepository, PasswordEncoder passwordEncoder){
+        this.utilisateurRepository = utilisateurRepository;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+    
+   @GetMapping
+    public String listUtilisateurs(Model model) {
+        model.addAttribute("utilisateurs", utilisateurRepository.findAll());
+        return "admin/utilisateurs-liste";
+    }
+
+    @GetMapping("/nouveau")
+    public String showCreateForm(Model model) {
+        model.addAttribute("roles", roleRepository.findAll());
+        return "admin/utilisateur-form";
+    }
+
+    @PostMapping
+    public String createUtilisateur(@RequestParam String nom, @RequestParam String prenom, @RequestParam String email, @RequestParam String matricule , @RequestParam String fonction, @RequestParam Long roleId , RedirectAttributes redirectAttributes){
+        if (utilisateurRepository.findByEmail(email).isPresent()) {
+        redirectAttributes.addFlashAttribute("errorMessage", "Cet email est déjà utilisé.");
+        return "redirect:/admin/utilisateurs/nouveau";
+    }
+        
+        Utilisateur u = new Utilisateur();
+        u.setNom(nom);
+        u.setPrenom(prenom);
+        u.setEmail(email);
+        u.setMatricule(matricule);
+        u.setFonction(fonction);
+        u.setStatu("actif");
+
+        u.setMotDePasse(passwordEncoder.encode("changeme123"));
+
+        Role role = roleRepository.findById(roleId).orElseThrow(() -> new RuntimeException("Role introuvable"));
+        u.setRoles(Set.of(role));
+
+        utilisateurRepository.save(u);
+        return "redirect:/admin/utilisateurs";
+
+
+
+    }
+    
+}
