@@ -1,32 +1,36 @@
 * {
-    margin :0;
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "poppins", serif;
+    font-family: "Poppins", sans-serif;
 }
 
+body {
+    background-color: #f5f5f3;
+    color: #000;
+}
 
-.login-page{
+/* ===== Login page ===== */
+
+.login-page {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(to right , rgb(243, 221, 221) , rgb(245, 179, 177));
-    color: rgb(0, 0, 0);
+    background: linear-gradient(to right, rgb(243, 221, 221), rgb(245, 179, 177));
 }
 
-
-.container{
+.container {
     margin: 0 15px;
 }
 
-.form-box{
-    width: 100% ; 
+.form-box {
+    width: 100%;
     max-width: 450px;
     padding: 30px;
     background-color: rgb(250, 249, 249);
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0 ,0 ,0 ,0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 h2 {
@@ -35,8 +39,7 @@ h2 {
     margin-bottom: 20px;
 }
 
-
-input{
+input, select {
     width: 100%;
     padding: 12px;
     background-color: #eee;
@@ -45,69 +48,161 @@ input{
     outline: none;
     font-size: 16px;
     color: #333;
-    margin-bottom:20px;
+    margin-bottom: 20px;
 }
 
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    cursor: pointer;
+}
 
-button{
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #444;
+    font-weight: 500;
+}
+
+button {
     width: 100%;
     padding: 12px;
-    background:#ec7874;
+    background: #ec7874;
     border-radius: 6px;
-    border:none;
-    cursor:pointer;
+    border: none;
+    cursor: pointer;
     font-size: 16px;
     color: #fff;
-    font-weight:500;
+    font-weight: 500;
     margin-bottom: 20px;
-    transition: 0.5s; 
+    transition: 0.3s;
 }
 
-
-button:hover{
-    background:#ec645f ;
+button:hover {
+    background: #ec645f;
 }
 
-p{
+p {
     font-size: 14.5px;
     text-align: center;
-    margin-bottom: 5px; 
+    margin-bottom: 5px;
 }
 
-
 p a {
-    color: #ec7874 ;
+    color: #ec7874;
     text-decoration: none;
 }
 
-
-p a:hover{
+p a:hover {
     color: #ec645f;
     text-decoration: underline;
 }
 
-body {
-    margin: 0;
-    font-family: "Poppins", sans-serif;
-    background-color: #f5f5f3;
+/* ===== App layout (sidebar) ===== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
 }
 
-.navbar {
-    width: 100%;
+.sidebar {
+    width: 220px;
     background-color: white;
-    border-bottom: 1px solid #e0dfd9;
-    padding: 14px 32px;
+    border-right: 1px solid #e0dfd9;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c2c2a;
+    margin: 0 0 24px 8px;
+}
+
+.sidebar-brand span {
+    color: #c0392b;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #5f5e5a;
+    font-size: 14px;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #f5f5f3;
+    color: #2c2c2a;
+}
+
+.sidebar-link.active {
+    background-color: #faece7;
+    color: #c0392b;
+    font-weight: 500;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #5f5e5a;
+}
+
+.sidebar-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #faece7;
+    color: #c0392b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.main-content {
+    flex: 1;
+    padding: 32px 40px;
+}
+
+.content-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-sizing: border-box;
+    margin-bottom: 24px;
 }
 
-.navbar h1 {
-    font-size: 18px;
+.content-header h1 {
+    font-size: 22px;
     color: #2c2c2a;
     margin: 0;
 }
+
+.centered-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+/* ===== Buttons ===== */
 
 .btn-primary {
     background-color: #c0392b;
@@ -124,11 +219,7 @@ body {
     background-color: #a93226;
 }
 
-.page-content {
-    max-width: 1100px;
-    margin: 32px auto;
-    padding: 0 32px;
-}
+/* ===== Table ===== */
 
 .user-table {
     width: 100%;
@@ -187,69 +278,4 @@ body {
 .status-desactive {
     background-color: #f1efe8;
     color: #5f5e5a;
-}
-
-
-
-.navbar-left {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.navbar-brand {
-    font-size: 20px;
-    font-weight: 700;
-    color: #c0392b;
-    margin: 0;
-}
-
-.nav-link {
-    text-decoration: none;
-    color: #5f5e5a;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition: background-color 0.15s ease;
-}
-
-.nav-link:hover {
-    background-color: #f5f5f3;
-    color: #2c2c2a;
-}
-
-.centered-page {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 60px;
-}
-
-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    color: #444;
-    font-weight: 500;
-}
-
-
-select {
-    width: 100%;
-    padding: 12px;
-    background-color: #eee;
-    border-radius: 6px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    color: #333;
-    margin-bottom: 20px;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    background-size: 16px;
-    cursor: pointer;
 }

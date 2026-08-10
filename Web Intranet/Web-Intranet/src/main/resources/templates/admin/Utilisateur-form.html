@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,44 +7,59 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <div class="navbar">
-        <div class="navbar-left">
-            <p class="navbar-brand">Flexos</p>
-            <a class="nav-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
-            <a class="nav-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">AD</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="centered-page">
+                <div class="container">
+                    <div class="form-box">
+                        <div th:if="${errorMessage}" style="color: red; margin-bottom: 12px;">
+                            <p th:text="${errorMessage}"></p>
+                        </div>
+                        <h2>Créer utilisateur</h2>
+                        <form th:action="@{/admin/utilisateurs}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <label>Nom</label>
+                            <input type="text" name="nom" required>
+
+                            <label>Prénom</label>
+                            <input type="text" name="prenom" required>
+
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+
+                            <label>Matricule</label>
+                            <input type="text" name="matricule">
+
+                            <label>Fonction</label>
+                            <input type="text" name="fonction">
+
+                            <label>Role</label>
+                            <select name="roleId">
+                                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.nom}"></option>
+                            </select>
+                            <button type="submit">Créer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="centered-page">
-        <div class="container">
-            <div class="form-box">
-                <div th:if="${errorMessage}" style="color: red; margin-bottom: 12px;">
-                    <p th:text="${errorMessage}"></p>
-                </div>
-                <h2>Creer utilisateur</h2>
-                <form th:action="@{/admin/utilisateurs}" method="post">
-                    <label>Nom</label>
-                    <input type="text" name="nom" required>
-
-                    <label>Prenom</label>
-                    <input type="text" name="prenom" required>
-
-                    <label>Email</label>
-                    <input type="email" name="email" required>
-
-                    <label>Matricule</label>
-                    <input type="text" name="matricule">
-
-                    <label>Fonction</label>
-                    <input type="text" name="fonction">
-
-                    <label>Role</label>
-                    <select name="roleId">
-                        <option th:each="role : ${roles}" th:value = "${role.id}" th:text="${role.nom}"></option>
-                    </select>
-                    <button type="submit">Creer</button>
-                </form>
-            </div>
-    </div>
-    
 </body>
 </html>

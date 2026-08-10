@@ -1,9 +1,9 @@
-CREATE TABLE role (
+CREATE TABLE IF NOT EXISTS role (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE utilisateur (
+CREATE TABLE IF NOT EXISTS utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
 
     matricule VARCHAR (50),
@@ -19,11 +19,25 @@ CREATE TABLE utilisateur (
     FOREIGN KEY (responsable_id) REFERENCES utilisateur(id)
 );
 
-CREATE TABLE role_utilisateur(
+CREATE TABLE IF NOT EXISTS utilisateur_role(
 
     utilisateur_id BIGINT NOT NULL,
     role_id BIGINT NOT NULL,
     PRIMARY KEY (utilisateur_id, role_id),
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id),
     FOREIGN KEY (role_id) REFERENCES role(id)
+);
+
+CREATE TABLE IF NOT EXISTS demande_conge(
+    id INT AUTO_INCREMENT PRIMARY KEY ,
+    utilisateur_id INT , 
+    typee VARCHAR(100) NOT NULL,
+    date_deb DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    nbr_jours INT,
+    motif VARCHAR(100),
+    statu VARCHAR(100) DEFAULT 'En_attente',
+    cmnt VARCHAR(100),
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
+    
 );

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes demandes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+       <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">AD</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Mes demandes de congé</h1>
+                <a class="btn-primary" th:href="@{/conges/nouvelle}">+ Nouvelle demande</a>
+            </div>
+            <table class="user-table">
+                <tr><th>Type</th><th>Début</th><th>Fin</th><th>Jours</th><th>Statut</th></tr>
+                <tr th:each="d : ${demandes}">
+                    <td th:text="${d.typee}"></td>
+                    <td th:text="${d.dateDebut}"></td>
+                    <td th:text="${d.dateFin}"></td>
+                    <td th:text="${d.nbrjours}"></td>
+                    <td><span class="status-badge status-actif" th:text="${d.statu}"></span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -22,6 +22,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)throws UsernameNotFoundException {
         Utilisateur user = utilisateurRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable : " + email));
         String[] roles =user.getRoles().stream().map(role -> role.getNom()).toArray(String[]::new);
+        System.out.print("DebUG - UTILISATEURT : "+ user.getEmail()+ " | Roles trouves : " + roles.length);
+        for(String  r : roles){
+            System.out.print("DEBUG - ROLE :["+r+"]");
+        }
         return User.withUsername(user.getEmail()).password(user.getMotDePasse()).roles(roles).build();
     }
     

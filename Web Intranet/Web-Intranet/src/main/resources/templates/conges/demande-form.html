@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Demande de congé</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">AD</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="centered-page">
+                <div class="container">
+                    <div class="form-box">
+                        <h2>Nouvelle demande</h2>
+                        <form th:action="@{/conges}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                            <label>Type</label>
+                            <select name="typee">
+                                <option value="conge_annuel">Congé annuel</option>
+                                <option value="conge_maladie">Congé maladie</option>
+                                <option value="conge_exceptionnel">Congé exceptionnel</option>
+                                <option value="sans_solde">Sans solde</option>
+                            </select>
+
+                            <label>Date de début</label>
+                            <input type="date" name="date_deb" required>
+
+                            <label>Date de fin</label>
+                            <input type="date" name="date_fin" required>
+
+                            <label>Motif</label>
+                            <input type="text" name="motif">
+
+                            <button type="submit">Soumettre</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

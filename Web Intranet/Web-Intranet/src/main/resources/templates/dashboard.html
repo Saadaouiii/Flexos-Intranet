@@ -6,17 +6,30 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <div class="navbar">
-        <div class="navbar-left">
-            <p class="navbar-brand">Flexos</p>
-            <a class="nav-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
-            <a class="nav-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
-        </div>
-    </div>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
 
-    <div class="page-content">
-        <h2>Bienvenue</h2>
-        <p>Connexion réussie.</p>
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">AD</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Tableau de bord</h1>
+            </div>
+            <p>Connexion réussie.</p>
+        </div>
     </div>
 </body>
 </html>

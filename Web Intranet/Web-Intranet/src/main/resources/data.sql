@@ -1,5 +1,14 @@
-INSERT INTO role (nom) VALUES ('ADMIN');
+INSERT INTO role (nom)
+SELECT 'ADMIN'
+WHERE NOT EXISTS (SELECT 1 FROM role WHERE nom = 'ADMIN');
 
-INSERT INTO utilisateur(nom, prenom , email , mot_de_passe, statu) 
-VALUES ('Admin', 'Système', 'admin@flexos.tn', '$2b$10$Q3mMmfaClbeAUY.B2qGSl.62AD2TUdYdr34sOnVnoTJyH6OFUsUgK', 'actif');
-INSERT INTO role_utilisateur (utilisateur_id, role_id) VALUES (1, 1);
+INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, statu)
+SELECT 'Admin', 'Système', 'admin@flexos.tn', '$2b$10$Q3mMmfaClbeAUY.B2qGSl.62AD2TUdYdr34sOnVnoTJyH6OFUsUgK', 'actif'
+WHERE NOT EXISTS (SELECT 1 FROM utilisateur WHERE email = 'admin@flexos.tn');
+
+INSERT INTO utilisateur_role (utilisateur_id, role_id)
+SELECT u.id, r.id FROM utilisateur u, role r
+WHERE u.email = 'admin@flexos.tn' AND r.nom = 'ADMIN'
+AND NOT EXISTS (
+    SELECT 1 FROM utilisateur_role ur WHERE ur.utilisateur_id = u.id AND ur.role_id = r.id
+);
