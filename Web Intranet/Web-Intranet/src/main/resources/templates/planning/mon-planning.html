@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon planning</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+                <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+                <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">AD</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Mon planning</h1>
+                <a class="btn-primary" th:href="@{/planning/nouvelle}">+ Planifier une intervention</a>
+            </div>
+            <table class="user-table">
+                <tr><th>Client</th><th>Lieu</th><th>Date</th><th>Créneau</th><th>Type</th><th>Statut</th></tr>
+                <tr th:each="i : ${interventions}">
+                    <td th:text="${i.client}"></td>
+                    <td th:text="${i.lieu}"></td>
+                    <td th:text="${i.dateIntervention}"></td>
+                    <td th:text="${i.creneau}"></td>
+                    <td th:text="${i.type}"></td>
+                    <td><span class="status-badge status-actif" th:text="${i.statu}"></span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

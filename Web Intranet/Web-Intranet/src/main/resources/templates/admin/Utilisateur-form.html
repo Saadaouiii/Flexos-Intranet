@@ -17,6 +17,8 @@
             <div sec:authorize="hasRole('ADMIN')">
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+                <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+                <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
             </div>
 
             <div class="sidebar-footer">

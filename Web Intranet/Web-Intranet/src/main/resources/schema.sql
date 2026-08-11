@@ -41,3 +41,17 @@ CREATE TABLE IF NOT EXISTS demande_conge(
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
     
 );
+
+CREATE TABLE IF NOT EXISTS intervention (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    utilisateur_id INT,
+    client VARCHAR(150),
+    lieu VARCHAR(150),
+    date_interv DATE NOT NULL,
+    creneau VARCHAR(50),
+    type VARCHAR(50),
+    descript VARCHAR(250),
+    statu VARCHAR(30) DEFAULT 'planifiee',
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
+
+);
