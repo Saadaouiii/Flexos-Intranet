@@ -20,6 +20,9 @@
                 <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
                 <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
             </div>
+            <div sec:authorize="hasRole('RESPONSABLE_RH')">
+                <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
+            </div>
 
             <div class="sidebar-footer">
                 <div class="sidebar-avatar">AD</div>

@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface DemandeCongeRepository extends JpaRepository<DemandeConge,Long>{
     List<DemandeConge> findByUtilisateurEmail(String email);
+    List<DemandeConge> findByStatu(String statu);
 
     
 }

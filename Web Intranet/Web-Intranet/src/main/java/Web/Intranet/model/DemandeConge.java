@@ -39,7 +39,7 @@ public class DemandeConge {
         this.id = id;
     }
 
-    public Utilisateur getUtilisateurk() {
+    public Utilisateur getUtilisateur() {
         return utilisateur;
     }
 
