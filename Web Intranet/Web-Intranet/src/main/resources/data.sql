@@ -18,3 +18,8 @@ INSERT INTO role (nom) SELECT 'COLLABORATEUR' WHERE NOT EXISTS (SELECT 1 FROM ro
 INSERT INTO role (nom) SELECT 'RESPONSABLE_RH' WHERE NOT EXISTS (SELECT 1 FROM role WHERE nom='RESPONSABLE_RH');
 
 INSERT INTO role (nom) SELECT 'RESPONSABLE_PLANNING' WHERE NOT EXISTS (SELECT 1 FROM role WHERE nom='RESPONSABLE_PLANNING');
+
+INSERT INTO solde_conge(utilisateur_id, solde_acquis, solde_pris, solde_restant)
+SELECT u.id,30, 0, 30 FROM utilisateur u
+WHERE u.email='admin@flexos.tn'
+AND NOT EXISTS (SELECT 1 FROM solde_conge WHERE utilisateur_id = u.id);

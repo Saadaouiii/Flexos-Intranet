@@ -4,6 +4,7 @@ import Web.Intranet.model.DemandeConge;
 import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.DemandeCongeRepository;
 import Web.Intranet.repository.UtilisateurRepository;
+import Web.Intranet.repository.SoldeCongeRepository;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -17,15 +18,19 @@ import java.time.temporal.ChronoUnit;
 @RequestMapping("/conges")
 public class DemandeCongeController {
 
+    private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
     private final DemandeCongeRepository demandeCongeRepository;
     private final UtilisateurRepository utilisateurRepository;
 
     public DemandeCongeController(
             DemandeCongeRepository demandeCongeRepository,
-            UtilisateurRepository utilisateurRepository) {
+            UtilisateurRepository utilisateurRepository,
+            SoldeCongeRepository soldeCongeRepository) {
 
         this.demandeCongeRepository = demandeCongeRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.soldeCongeRepository = soldeCongeRepository;
+
     }
 
     // Afficher le formulaire
@@ -70,20 +75,10 @@ public class DemandeCongeController {
 
     // Afficher les demandes de l'utilisateur connecté
     @GetMapping("/mes-demandes")
-    public String mesDemandes(
-            Model model,
-            Authentication authentication) {
-
-        model.addAttribute(
-                "demandes",
-                demandeCongeRepository
-                        .findByUtilisateurEmail(authentication.getName())
-        );
-
+   
+    public String mesDemandes(Model model, Authentication authentication) {
+        model.addAttribute("demandes", demandeCongeRepository.findByUtilisateurEmail(authentication.getName()));
+        model.addAttribute("solde", soldeCongeRepository.findByUtilisateurEmail(authentication.getName()).orElse(null));
         return "conges/mes-demandes";
     }
-
-
-    
-
 }

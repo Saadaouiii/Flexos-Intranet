@@ -1,6 +1,7 @@
 package Web.Intranet.Controller;
 
 import Web.Intranet.model.Role;
+import Web.Intranet.model.SoldeConge;
 import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.RoleRepository;
 import Web.Intranet.repository.UtilisateurRepository;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import Web.Intranet.repository.SoldeCongeRepository;
 
 import java.util.List;
 import java.util.Set;
@@ -20,15 +22,18 @@ import java.util.Set;
 
 
 public class UtilisateurController {
+    private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UtilisateurController(UtilisateurRepository utilisateurRepository,RoleRepository roleRepository, PasswordEncoder passwordEncoder){
+    public UtilisateurController(UtilisateurRepository utilisateurRepository,RoleRepository roleRepository, PasswordEncoder passwordEncoder, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository){
         this.utilisateurRepository = utilisateurRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
+        this.soldeCongeRepository = soldeCongeRepository;
     }
+   
     
    @GetMapping
     public String listUtilisateurs(Model model) {
@@ -63,10 +68,13 @@ public class UtilisateurController {
         u.setRoles(Set.of(role));
 
         utilisateurRepository.save(u);
+
+        SoldeConge solde = new SoldeConge();
+        solde.setUtilisateur(u);
+        solde.setSoldeAcquis(30);
+        solde.setSoldePris(0);
+        solde.setSoldeRestant(30);
+        soldeCongeRepository.save(solde);
         return "redirect:/admin/utilisateurs";
-
-
-
     }
-    
 }

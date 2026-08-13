@@ -55,3 +55,12 @@ CREATE TABLE IF NOT EXISTS intervention (
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
 
 );
+
+CREATE TABLE IF NOT EXISTS solde_conge(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    utilisateur_id INT UNIQUE,
+    solde_acquis INT DEFAULT 30,
+    solde_pris INT DEFAULT 0,
+    solde_restant INT DEFAULT 30,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
+)

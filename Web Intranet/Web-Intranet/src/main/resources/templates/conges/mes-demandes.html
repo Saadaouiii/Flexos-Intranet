@@ -33,6 +33,22 @@
                 <h1>Mes demandes de congé</h1>
                 <a class="btn-primary" th:href="@{/conges/nouvelle}">+ Nouvelle demande</a>
             </div>
+
+            <div th:if="${solde}" style="margin-bottom: 20px; display: flex; gap: 20px;">
+                <div class="metric-card" style="background:#fafaf8; padding:12px 20px; border-radius:8px;">
+                    <div style="font-size:13px; color:#5f5e5a;">Solde acquis</div>
+                    <div style="font-size:22px; font-weight:500;" th:text="${solde.soldeAcquis}"></div>
+                </div>
+                <div class="metric-card" style="background:#fafaf8; padding:12px 20px; border-radius:8px;">
+                    <div style="font-size:13px; color:#5f5e5a;">Pris</div>
+                    <div style="font-size:22px; font-weight:500;" th:text="${solde.soldePris}"></div>
+                </div>
+                <div class="metric-card" style="background:#e1f5ee; padding:12px 20px; border-radius:8px;">
+                    <div style="font-size:13px; color:#085041;">Restant</div>
+                    <div style="font-size:22px; font-weight:500; color:#085041;" th:text="${solde.soldeRestant}"></div>
+                </div>
+            </div>
+            
             <table class="user-table">
                 <tr><th>Type</th><th>Début</th><th>Fin</th><th>Jours</th><th>Statut</th></tr>
                 <tr th:each="d : ${demandes}">
