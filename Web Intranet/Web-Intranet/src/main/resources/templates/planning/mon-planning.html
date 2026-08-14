@@ -34,7 +34,7 @@
                 <a class="btn-primary" th:href="@{/planning/nouvelle}">+ Planifier une intervention</a>
             </div>
             <table class="user-table">
-                <tr><th>Client</th><th>Lieu</th><th>Date</th><th>Créneau</th><th>Type</th><th>Statut</th></tr>
+                <tr><th>Client</th><th>Lieu</th><th>Date</th><th>Créneau</th><th>Type</th><th>Statut</th><th>Fiche</th></tr>
                 <tr th:each="i : ${interventions}">
                     <td th:text="${i.client}"></td>
                     <td th:text="${i.lieu}"></td>
@@ -42,6 +42,10 @@
                     <td th:text="${i.creneau}"></td>
                     <td th:text="${i.type}"></td>
                     <td><span class="status-badge status-actif" th:text="${i.statu}"></span></td>
+                 <td>
+                    <a th:if="${i.statu != 'fiche_completee'}" th:href="@{/interventions/{id}/fiche(id=${i.id})}">Remplir</a>
+                    <span th:if="${i.statu == 'fiche_completee'}">✓ Complétée</span>
+                </td>
                 </tr>
             </table>
         </div>

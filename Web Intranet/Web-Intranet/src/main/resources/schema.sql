@@ -63,4 +63,15 @@ CREATE TABLE IF NOT EXISTS solde_conge(
     solde_pris INT DEFAULT 0,
     solde_restant INT DEFAULT 30,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
-)
+);
+
+CREATE TABLE IF NOT EXISTS fiche_intervention (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    intervention_id INT UNIQUE,
+    date_reelle DATE,
+    description_travaux VARCHAR(500),
+    materiel VARCHAR(250),
+    signature_intervenant VARCHAR(100),
+    signature_client VARCHAR(100),
+    FOREIGN KEY (intervention_id) REFERENCES intervention(id)
+);
