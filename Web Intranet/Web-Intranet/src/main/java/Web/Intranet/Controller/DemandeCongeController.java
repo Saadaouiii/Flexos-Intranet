@@ -18,6 +18,7 @@ import java.time.temporal.ChronoUnit;
 @RequestMapping("/conges")
 public class DemandeCongeController {
 
+    private final Web.Intranet.service.EmailService emailService;
     private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
     private final DemandeCongeRepository demandeCongeRepository;
     private final UtilisateurRepository utilisateurRepository;
@@ -25,11 +26,12 @@ public class DemandeCongeController {
     public DemandeCongeController(
             DemandeCongeRepository demandeCongeRepository,
             UtilisateurRepository utilisateurRepository,
-            SoldeCongeRepository soldeCongeRepository) {
+            SoldeCongeRepository soldeCongeRepository, Web.Intranet.service.EmailService emailService) {
 
         this.demandeCongeRepository = demandeCongeRepository;
         this.utilisateurRepository = utilisateurRepository;
         this.soldeCongeRepository = soldeCongeRepository;
+        this.emailService = emailService;
 
     }
 
@@ -68,6 +70,7 @@ public class DemandeCongeController {
         d.setStatu("en_attente");
 
         demandeCongeRepository.save(d);
+        emailService.envoyerEmail("rh@flexos.tn", "Nouvelle demande de conge ", "une nouvelle demande de conge de "+ u.getNom() +" "+ u.getPrenom()+"est en attente de traitemen");
         
 
         return "redirect:/conges/mes-demandes";
