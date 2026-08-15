@@ -75,3 +75,4 @@ CREATE TABLE IF NOT EXISTS fiche_intervention (
     signature_client VARCHAR(100),
     FOREIGN KEY (intervention_id) REFERENCES intervention(id)
 );
+

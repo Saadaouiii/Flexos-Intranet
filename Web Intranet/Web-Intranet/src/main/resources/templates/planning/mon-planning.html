@@ -44,7 +44,7 @@
                     <td><span class="status-badge status-actif" th:text="${i.statu}"></span></td>
                  <td>
                     <a th:if="${i.statu != 'fiche_completee'}" th:href="@{/interventions/{id}/fiche(id=${i.id})}">Remplir</a>
-                    <span th:if="${i.statu == 'fiche_completee'}">✓ Complétée</span>
+                    <a th:if="${i.statu == 'fiche_completee'}" th:href="@{/interventions/{id}/fiche/pdf(id=${i.id})}" target="_blank">📄 Télécharger PDF</a>
                 </td>
                 </tr>
             </table>
