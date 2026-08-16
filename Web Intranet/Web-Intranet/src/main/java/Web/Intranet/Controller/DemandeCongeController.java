@@ -11,8 +11,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import com.itextpdf.text.pdf.PdfStructTreeController.returnType;
+
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/conges")
@@ -78,10 +83,35 @@ public class DemandeCongeController {
 
     // Afficher les demandes de l'utilisateur connecté
     @GetMapping("/mes-demandes")
-   
-    public String mesDemandes(Model model, Authentication authentication) {
-        model.addAttribute("demandes", demandeCongeRepository.findByUtilisateurEmail(authentication.getName()));
+    public String mesDemandes(Model model, Authentication authentication, @RequestParam(required = false) String statu, @RequestParam(required = false) String typee, @RequestParam(required = false) String dateDebut, @RequestParam(required = false) String dateFin){
+        List<DemandeConge> demandes = demandeCongeRepository.findByUtilisateurEmail(authentication.getName());
+
+        if(statu!=null && !statu.isEmpty()){
+            demandes = demandes.stream().filter(d ->d.getStatu().equals(statu)).collect(Collectors.toList());
+        }
+        if(typee != null && !typee.isEmpty()){
+            demandes = demandes.stream().filter(d ->d.getStatu().equals(statu)).collect(Collectors.toList());
+
+        }
+        if(dateFin != null && !dateFin.isEmpty()){
+            LocalDate fin = LocalDate.parse(dateFin);
+            demandes = demandes.stream().filter(d -> !d.getDateFin().isAfter(fin)).collect(Collectors.toList());
+        }
+        if (dateDebut != null && !dateDebut.isEmpty()) {
+        LocalDate debut = LocalDate.parse(dateDebut);
+        demandes = demandes.stream()
+            .filter(d -> !d.getDateDebut().isBefore(debut))
+            .collect(Collectors.toList());
+        }
+
+        model.addAttribute("demandes", demandes);
         model.addAttribute("solde", soldeCongeRepository.findByUtilisateurEmail(authentication.getName()).orElse(null));
+        model.addAttribute("filterStatu", statu);
+        model.addAttribute("filerStatu", statu);
+        model.addAttribute("filterDateDebut", dateDebut);
+        model.addAttribute("filterDateFin", dateFin);
+
         return "conges/mes-demandes";
+
     }
 }

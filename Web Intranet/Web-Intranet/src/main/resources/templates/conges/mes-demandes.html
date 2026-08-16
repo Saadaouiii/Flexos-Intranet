@@ -7,7 +7,7 @@
 </head>
 <body>
     <div class="layout">
-       <div class="sidebar">
+        <div class="sidebar">
             <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
             <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
             <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
@@ -19,6 +19,7 @@
                 <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
                 <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
             </div>
+
             <div sec:authorize="hasRole('RESPONSABLE_RH')">
                 <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
             </div>
@@ -28,6 +29,7 @@
                 <span sec:authentication="name"></span>
             </div>
         </div>
+
         <div class="main-content">
             <div class="content-header">
                 <h1>Mes demandes de congé</h1>
@@ -49,15 +51,61 @@
                 </div>
             </div>
             
+            <form method="get" th:action="@{/conges/mes-demandes}" style="display:flex; gap:12px; align-items:end; margin-bottom:20px; background:white; padding:16px; border-radius:10px; border:1px solid #e0dfd9;">
+                <div>
+                    <label style="font-size:13px;">Statut</label>
+                    <select name="statu">
+                        <option value="">Tous</option>
+                        <option value="en_attente" th:selected="${filtreStatu == 'en_attente'}">En attente</option>
+                        <option value="validee" th:selected="${filtreStatu == 'validee'}">Validée</option>
+                        <option value="refusee" th:selected="${filtreStatu == 'refusee'}">Refusée</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:13px;">Type</label>
+                    <select name="typee">
+                        <option value="">Tous</option>
+                        <option value="conge_annuel" th:selected="${filtreTypee == 'conge_annuel'}">Congé annuel</option>
+                        <option value="conge_maladie" th:selected="${filtreTypee == 'conge_maladie'}">Congé maladie</option>
+                        <option value="conge_exceptionnel" th:selected="${filtreTypee == 'conge_exceptionnel'}">Congé exceptionnel</option>
+                        <option value="sans_solde" th:selected="${filtreTypee == 'sans_solde'}">Sans solde</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:13px;">À partir du</label>
+                    <input type="date" name="dateDebut" th:value="${filtreDateDebut}">
+                </div>
+
+                <div>
+                    <label style="font-size:13px;">Jusqu'au</label>
+                    <input type="date" name="dateFin" th:value="${filtreDateFin}">
+                </div>
+
+                <button type="submit" class="btn-primary" style="height:36px; padding:0 20px;">Filtrer</button>
+                <a th:href="@{/conges/mes-demandes}" style="align-self:center; font-size:13px; color:#5f5e5a;">Réinitialiser</a>
+            </form>
+            
             <table class="user-table">
-                <tr><th>Type</th><th>Début</th><th>Fin</th><th>Jours</th><th>Statut</th></tr>
-                <tr th:each="d : ${demandes}">
-                    <td th:text="${d.typee}"></td>
-                    <td th:text="${d.dateDebut}"></td>
-                    <td th:text="${d.dateFin}"></td>
-                    <td th:text="${d.nbrjours}"></td>
-                    <td><span class="status-badge status-actif" th:text="${d.statu}"></span></td>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Début</th>
+                        <th>Fin</th>
+                        <th>Jours</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="d : ${demandes}">
+                        <td th:text="${d.typee}"></td>
+                        <td th:text="${d.dateDebut}"></td>
+                        <td th:text="${d.dateFin}"></td>
+                        <td th:text="${d.nbrjours}"></td>
+                        <td><span class="status-badge status-actif" th:text="${d.statu}"></span></td>
+                    </tr>
+                </tbody>
             </table>
         </div>
     </div>
