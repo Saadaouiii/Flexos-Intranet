@@ -16,6 +16,8 @@ public class Utilisateur {
     private String email;
 
     @Column(name = "mot_de_passe") private String motDePasse ;
+    @Transient
+     private String ConfirmMotDePasse;
 
     private String statu;
     @Column(name = "dateEntree") private String dateEntree ;
@@ -29,6 +31,9 @@ public class Utilisateur {
     @JoinTable(
         name ="utilisateur_role" , joinColumns = @JoinColumn(name = "utilisateur_id"), inverseJoinColumns  = @JoinColumn( name="role_id")
     )private Set<Role> roles;
+
+    @OneToOne(mappedBy = "utilisateur")
+    private SoldeConge soldeConge;
 
     public Long getId() {
         return id;
@@ -86,6 +91,16 @@ public class Utilisateur {
         this.motDePasse = motDePasse;
     }
 
+    public String getConfitmMotDePasse() {
+        return ConfirmMotDePasse;
+    }
+
+    public void setConfirmMotDePasse(String ConfirmMotDePasse) {
+        this.ConfirmMotDePasse = ConfirmMotDePasse;
+    }
+
+
+
     public String getStatu() {
         return statu;
     }
@@ -117,7 +132,14 @@ public class Utilisateur {
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
     }
+
     
+    public SoldeConge getSoldeConge() { 
+        return soldeConge; 
+    }
+    public void setSoldeConge(SoldeConge soldeConge) { 
+        this.soldeConge = soldeConge; 
+    }
 
 
 

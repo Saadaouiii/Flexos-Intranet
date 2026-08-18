@@ -15,27 +15,25 @@ import Web.Intranet.repository.SoldeCongeRepository;
 import java.util.List;
 import java.util.Set;
 
-
 @Controller
 @RequestMapping("/admin/utilisateurs")
-
-
-
 public class UtilisateurController {
-    private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
+
+    private final SoldeCongeRepository soldeCongeRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UtilisateurController(UtilisateurRepository utilisateurRepository,RoleRepository roleRepository, PasswordEncoder passwordEncoder, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository){
+    private static final String PASSWORD_PATTERN = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_#\\-+=])[A-Za-z\\d@$!%*?&_#\\-+=]{8,}$";
+
+    public UtilisateurController(UtilisateurRepository utilisateurRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder, SoldeCongeRepository soldeCongeRepository) {
         this.utilisateurRepository = utilisateurRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
         this.soldeCongeRepository = soldeCongeRepository;
     }
-   
-    
-   @GetMapping
+
+    @GetMapping
     public String listUtilisateurs(Model model) {
         model.addAttribute("utilisateurs", utilisateurRepository.findAll());
         return "admin/utilisateurs-liste";
@@ -48,12 +46,31 @@ public class UtilisateurController {
     }
 
     @PostMapping
-    public String createUtilisateur(@RequestParam String nom, @RequestParam String prenom, @RequestParam String email, @RequestParam String matricule , @RequestParam String fonction, @RequestParam Long roleId , RedirectAttributes redirectAttributes){
+    public String createUtilisateur(@RequestParam String nom, 
+                                    @RequestParam String prenom, 
+                                    @RequestParam String email, 
+                                    @RequestParam String matricule, 
+                                    @RequestParam String fonction, 
+                                    @RequestParam String motDePasse, 
+                                    @RequestParam String ConfirmMotDePasse, 
+                                    @RequestParam Long roleId, 
+                                    RedirectAttributes redirectAttributes) {
+
         if (utilisateurRepository.findByEmail(email).isPresent()) {
-        redirectAttributes.addFlashAttribute("errorMessage", "Cet email est déjà utilisé.");
-        return "redirect:/admin/utilisateurs/nouveau";
-    }
-        
+            redirectAttributes.addFlashAttribute("errorMessage", "Cet email est déjà utilisé.");
+            return "redirect:/admin/utilisateurs/nouveau";
+        }
+
+        if (!motDePasse.equals(ConfirmMotDePasse)) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Les mots de passe ne correspondent pas.");
+            return "redirect:/admin/utilisateurs/nouveau";
+        }
+
+        if (!motDePasse.matches(PASSWORD_PATTERN)) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Le mot de passe ne respecte pas la politique de sécurité.");
+            return "redirect:/admin/utilisateurs/nouveau";
+        }
+
         Utilisateur u = new Utilisateur();
         u.setNom(nom);
         u.setPrenom(prenom);
@@ -62,7 +79,7 @@ public class UtilisateurController {
         u.setFonction(fonction);
         u.setStatu("actif");
 
-        u.setMotDePasse(passwordEncoder.encode("changeme123"));
+        u.setMotDePasse(passwordEncoder.encode(motDePasse));
 
         Role role = roleRepository.findById(roleId).orElseThrow(() -> new RuntimeException("Role introuvable"));
         u.setRoles(Set.of(role));
@@ -75,6 +92,7 @@ public class UtilisateurController {
         solde.setSoldePris(0);
         solde.setSoldeRestant(30);
         soldeCongeRepository.save(solde);
+
         return "redirect:/admin/utilisateurs";
     }
 }

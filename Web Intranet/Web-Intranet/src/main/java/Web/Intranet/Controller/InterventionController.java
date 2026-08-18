@@ -50,6 +50,7 @@ public class InterventionController {
         i.setDateIntervention(d);
         i.setCreneau(creneau);
         i.setDescript(description);
+        i.setType(type);
         i.setStatu("planifiee");
 
         interventionRepository.save(i);

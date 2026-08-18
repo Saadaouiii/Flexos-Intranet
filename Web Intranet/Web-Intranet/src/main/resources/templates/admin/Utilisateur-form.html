@@ -22,6 +22,7 @@
             </div>
             <div sec:authorize="hasRole('RESPONSABLE_RH')">
                 <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
             </div>
 
             <div class="sidebar-footer">
@@ -55,6 +56,13 @@
                             <label>Fonction</label>
                             <input type="text" name="fonction">
 
+                            <label>Mot De Passe </label>
+                            <input type="text" name="motDePasse" id="motDePasse">
+                                                        
+                            <label>Confirme Mot De Passe </label>
+                            <input type="text" name="ConfirmMotDePasse" id="ConfirmMotDePasse">
+                            <span id="pwdError" style="color: red; font-size: 13px; display: none; margin-bottom: 8px;"></span>
+
                             <label>Role</label>
                             <select name="roleId">
                                 <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.nom}"></option>
@@ -66,5 +74,6 @@
             </div>
         </div>
     </div>
+    <script th:src="@{/test/test.js}" defer></script>
 </body>
 </html>

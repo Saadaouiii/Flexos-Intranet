@@ -19,8 +19,8 @@ CREATE TABLE IF NOT EXISTS utilisateur (
     FOREIGN KEY (responsable_id) REFERENCES utilisateur(id)
 );
 
-CREATE TABLE IF NOT EXISTS utilisateur_role(
 
+CREATE TABLE IF NOT EXISTS utilisateur_role(
     utilisateur_id BIGINT NOT NULL,
     role_id BIGINT NOT NULL,
     PRIMARY KEY (utilisateur_id, role_id),

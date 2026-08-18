@@ -2,26 +2,35 @@ package Web.Intranet.Controller;
 
 import Web.Intranet.model.DemandeConge;
 import Web.Intranet.model.SoldeConge;
+import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.DemandeCongeRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import Web.Intranet.model.SoldeConge;
 import Web.Intranet.repository.SoldeCongeRepository;
+import Web.Intranet.repository.UtilisateurRepository;
 import Web.Intranet.service.EmailService;
+
 
 @Controller
 @RequestMapping("/rh")
 public class RhController {
 
+    private final Web.Intranet.repository.UtilisateurRepository utilisateurRepository;
     private final Web.Intranet.service.EmailService emailService;
     private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
     private final DemandeCongeRepository demandeCongeRepository;
 
-    public RhController(DemandeCongeRepository demandeCongeRepository, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository, EmailService emailService) {
+    public RhController(DemandeCongeRepository demandeCongeRepository, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository, UtilisateurRepository utilisateurRepository,EmailService emailService) {
         this.demandeCongeRepository = demandeCongeRepository;
         this.soldeCongeRepository = soldeCongeRepository;
         this.emailService = emailService;
+        this.utilisateurRepository = utilisateurRepository;
     }
 
     @GetMapping("/en-attente")
@@ -61,5 +70,20 @@ public class RhController {
         emailService.envoyerEmail(d.getUtilisateur().getEmail(), "Demande de conge refuser", "Bonjour"+d.getUtilisateur().getNom()+",/n/nVotre demande de conge de "+d.getDateDebut()+" au "+d.getDateDebut()+"a ete refuse /nMotif : "+cmnt);
 
         return "redirect:/rh/en-attente";
+    }
+
+
+    @GetMapping("/tableau-de-bord")
+    public String tableauDeBord(Model model) {
+        List<Utilisateur> collaborateurs = utilisateurRepository.findAll();
+        model.addAttribute("collaborateurs", collaborateurs);
+
+        List<DemandeConge> toutesDemandes = demandeCongeRepository.findAll();
+        model.addAttribute("demandesEnCours",
+            toutesDemandes.stream()
+                .filter(d -> d.getStatu().equals("en_attente"))
+                .collect(Collectors.toList()));
+
+        return "rh/tableau-de-bord";
     }
 }

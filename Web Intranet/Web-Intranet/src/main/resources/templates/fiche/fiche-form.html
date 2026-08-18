@@ -16,6 +16,7 @@
             <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
             <div sec:authorize="hasRole('RESPONSABLE_RH')">
                 <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
             </div>
             <div sec:authorize="hasRole('ADMIN')">
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
