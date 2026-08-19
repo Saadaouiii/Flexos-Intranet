@@ -13,7 +13,9 @@
             <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
             <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
 
-         
+            <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
+                <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>
+            </div>
 
             <div sec:authorize="hasRole('ADMIN')">
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>

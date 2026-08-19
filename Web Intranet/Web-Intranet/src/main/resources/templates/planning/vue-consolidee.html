@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Planning consolidé</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+            <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+            <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
+
+            <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
+                <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>
+            </div>
+            <div sec:authorize="hasRole('RESPONSABLE_RH')">
+                <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
+            </div>
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">RP</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Planning consolidé — toute l'équipe</h1>
+            </div>
+
+            <form method="get" th:action="@{/planning/consolide}" style="display:flex; gap:12px; align-items:end; margin-bottom:20px; background:white; padding:16px; border-radius:10px; border:1px solid #e0dfd9;">
+                <div>
+                    <label style="font-size:13px;">Intervenant</label>
+                    <select name="intervenant">
+                        <option value="">Tous</option>
+                        <option th:each="u : ${intervenant}"
+                                th:value="${u.email}"
+                                th:text="${u.nom + ' ' + u.prenom}"
+                                th:selected="${filtreIntervenant == u.email}"></option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:13px;">Statut</label>
+                    <select name="statu">
+                        <option value="">Tous</option>
+                        <option value="planifiee" th:selected="${filtreStatut == 'planifiee'}">Planifiée</option>
+                        <option value="fiche_completee" th:selected="${filtreStatut == 'fiche_completee'}">Fiche complétée</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size:13px;">Type</label>
+                    <input type="text" name="typeIntervention" th:value="${filtreType}" placeholder="ex: maintenance">
+                </div>
+
+                <button type="submit" class="btn-primary" style="height:36px; padding:0 20px;">Filtrer</button>
+                <a th:href="@{/planning/consolide}" style="align-self:center; font-size:13px; color:#5f5e5a;">Réinitialiser</a>
+            </form>
+
+            <table class="user-table">
+                <tr><th>Intervenant</th><th>Client</th><th>Lieu</th><th>Date</th><th>Créneau</th><th>Type</th><th>Statut</th></tr>
+                <tr th:each="i : ${interventions}">
+                    <td th:text="${i.utilisateur.nom + ' ' + i.utilisateur.prenom}"></td>
+                    <td th:text="${i.client}"></td>
+                    <td th:text="${i.lieu}"></td>
+                    <td th:text="${i.dateIntervention}"></td>
+                    <td th:text="${i.creneau}"></td>
+                    <td th:text="${i.type}"></td>
+                    <td><span class="status-badge status-actif" th:text="${i.statu}"></span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

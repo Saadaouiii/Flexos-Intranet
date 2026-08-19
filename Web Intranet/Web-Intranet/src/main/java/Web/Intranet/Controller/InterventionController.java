@@ -11,12 +11,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/planning")
 public class InterventionController {
     private final InterventionRepository interventionRepository;
     private final UtilisateurRepository utilisateurRepository;
+    
 
     public InterventionController(InterventionRepository interventionRepository , UtilisateurRepository utilisateurRepository){
         this.interventionRepository = interventionRepository;
@@ -65,6 +68,28 @@ public class InterventionController {
         model.addAttribute("interventions",
     interventionRepository.findByUtilisateurEmail(authentication.getName()));
         return "planning/mon-planning";
+    }
+
+    @GetMapping("/consolide")
+    public String vueConsolide(Model model, @RequestParam(required = false) String intervenant, @RequestParam(required = false) String statu, @RequestParam(required = false) String typeIntervention){
+        List<Intervention> interventions = interventionRepository.findAll();
+        if(intervenant != null && !intervenant.isEmpty()){
+            interventions = interventions.stream().filter(i -> i.getUtilisateur().getEmail().equals(intervenant)).collect(Collectors.toList());
+
+
+        }
+
+        if(typeIntervention != null && !typeIntervention.isEmpty()){
+            interventions = interventions.stream().filter(i -> i.getType() != null && i.getType().equals(typeIntervention)).collect(Collectors.toList());
+        }
+
+        model.addAttribute("interventions", interventions);
+        model.addAttribute("intervenants", utilisateurRepository.findAll());
+        model.addAttribute("filterIntervenant",intervenant);
+        model.addAttribute("filterStatu", statu);
+        model.addAttribute("fileterType", typeIntervention);
+
+        return "planning/vue-consolidee";
     }
     
 }
