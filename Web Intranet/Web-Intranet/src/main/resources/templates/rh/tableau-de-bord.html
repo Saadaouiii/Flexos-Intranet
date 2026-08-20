@@ -58,6 +58,10 @@
             </table>
 
             <h2 style="font-size:16px; margin-bottom:12px;">Demandes en cours</h2>
+            <div style="display:flex; gap:12px; margin-bottom:20px;">
+                <a class="btn-primary" th:href="@{/rh/export/csv}">📊 Exporter CSV</a>
+                <a class="btn-primary" th:href="@{/rh/export/pdf}" target="_blank">📄 Exporter PDF</a>
+            </div>
             <table class="user-table">
                 <tr><th>Demandeur</th><th>Type</th><th>Début</th><th>Fin</th><th>Jours</th></tr>
                 <tr th:each="d : ${demandesEnCours}">

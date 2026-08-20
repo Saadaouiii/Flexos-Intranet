@@ -5,16 +5,40 @@ import Web.Intranet.model.SoldeConge;
 import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.DemandeCongeRepository;
 
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import javax.swing.text.html.parser.Element;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.Document;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.PageSize;
+import com.itextpdf.text.Paragraph;
+import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPTable;
+import com.itextpdf.text.pdf.PdfWriter;
+
 import Web.Intranet.model.SoldeConge;
 import Web.Intranet.repository.SoldeCongeRepository;
 import Web.Intranet.repository.UtilisateurRepository;
 import Web.Intranet.service.EmailService;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletResponse;
+
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.PdfPTable;
+import com.itextpdf.text.pdf.PdfWriter;
 
 
 @Controller
@@ -85,5 +109,68 @@ public class RhController {
                 .collect(Collectors.toList()));
 
         return "rh/tableau-de-bord";
+    }
+
+    @GetMapping("/export/csv")
+    public void exporterCSV(HttpServletResponse response) throws IOException {
+        response.setContentType("text/csv ; charset = UTF-8");
+        response.setHeader("content-Disposition", "attachment; filename = conges_export.csv");
+
+        PrintWriter writer = response.getWriter();
+        writer.println("Nom;Prenom;Email;Type;Date debut;Date fin;Jours;Statut");
+
+        List<DemandeConge> toutes = demandeCongeRepository.findAll();
+        for(DemandeConge d:toutes){
+            writer.println(
+                d.getUtilisateur().getNom() + ";"+
+                d.getUtilisateur().getPrenom() + ";"+
+                d.getUtilisateur().getEmail() + ";"+
+                d.getTypee() + ";"+
+                d.getDateDebut() + ";"+
+                d.getDateFin() + ";"+
+                d.getNbrjours() + ";"+
+                d.getStatu()
+            );
+        }
+        writer.flush();
+    }
+
+    @GetMapping("/export/pdf")
+    public void exporterPDF(HttpServletResponse response) throws IOException,DocumentException{
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "inline; flilename=conges_export.pdf");
+
+        Document document = new Document(PageSize.A4.rotate());
+        PdfWriter.getInstance(document, response.getOutputStream());
+        document.open();
+
+        Font tilleFont = new Font(Font.FontFamily.HELVETICA , 18, Font.BOLD, new BaseColor(192, 57,43));
+        Paragraph title = new Paragraph("Flexos Tunisie - Export des Conges", tilleFont);
+        title.setAlignment(1);
+        title.setSpacingAfter(20);
+        document.add(title);
+        PdfPTable table = new PdfPTable(7);
+    table.setWidthPercentage(100);
+
+    Font headerFont = new Font(Font.FontFamily.HELVETICA, 10, Font.BOLD);
+    String[] headers = {"Nom", "Email", "Type", "Début", "Fin", "Jours", "Statut"};
+    for (String h : headers) {
+        table.addCell(new Phrase(h, headerFont));
+    }
+
+    Font cellFont = new Font(Font.FontFamily.HELVETICA, 9);
+    List<DemandeConge> toutes = demandeCongeRepository.findAll();
+    for (DemandeConge d : toutes) {
+        table.addCell(new Phrase(d.getUtilisateur().getNom() + " " + d.getUtilisateur().getPrenom(), cellFont));
+        table.addCell(new Phrase(d.getUtilisateur().getEmail(), cellFont));
+        table.addCell(new Phrase(d.getTypee(), cellFont));
+        table.addCell(new Phrase(String.valueOf(d.getDateDebut()), cellFont));
+        table.addCell(new Phrase(String.valueOf(d.getDateFin()), cellFont));
+        table.addCell(new Phrase(String.valueOf(d.getNbrjours()), cellFont));
+        table.addCell(new Phrase(d.getStatu(), cellFont));
+    }
+
+    document.add(table);
+    document.close();
     }
 }
