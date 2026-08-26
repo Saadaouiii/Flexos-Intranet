@@ -4,6 +4,8 @@ import Web.Intranet.model.DemandeConge;
 import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.DemandeCongeRepository;
 import Web.Intranet.repository.UtilisateurRepository;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletResponse;
 import Web.Intranet.repository.SoldeCongeRepository;
 
 import org.springframework.security.core.Authentication;
@@ -18,6 +20,15 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
+
+import org.springframework.web.multipart.MultipartFile;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
+import java.io.IOException;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Controller
 @RequestMapping("/conges")
@@ -53,7 +64,8 @@ public class DemandeCongeController {
             @RequestParam String date_deb,
             @RequestParam String date_fin,
             @RequestParam(required = false) String motif,
-            Authentication authentication) {
+            @RequestParam(required = false) MultipartFile pieceJustificative,
+            Authentication authentication)throws IOException {
 
         Utilisateur u = utilisateurRepository
                 .findByEmail(authentication.getName())
@@ -73,6 +85,16 @@ public class DemandeCongeController {
         d.setDateFin(fin);
         d.setNbrjours(jours);
         d.setStatu("en_attente");
+        
+        if(pieceJustificative != null && ! pieceJustificative.isEmpty()){
+            String nomFichier = UUID.randomUUID()+"_"+pieceJustificative.getOriginalFilename();
+            Path dossier = Paths.get("upload/justificatifs");
+            Files.createDirectories(dossier);
+            Path chemin = dossier.resolve(nomFichier);
+            pieceJustificative.transferTo(chemin);
+            d.setPieceJustificative(nomFichier);
+
+        }
 
         demandeCongeRepository.save(d);
         emailService.envoyerEmail("rh@flexos.tn", "Nouvelle demande de conge ", "une nouvelle demande de conge de "+ u.getNom() +" "+ u.getPrenom()+"est en attente de traitemen");
@@ -81,7 +103,7 @@ public class DemandeCongeController {
         return "redirect:/conges/mes-demandes";
     }
 
-    // Afficher les demandes de l'utilisateur connecté
+
     @GetMapping("/mes-demandes")
     public String mesDemandes(Model model, Authentication authentication, @RequestParam(required = false) String statu, @RequestParam(required = false) String typee, @RequestParam(required = false) String dateDebut, @RequestParam(required = false) String dateFin){
         List<DemandeConge> demandes = demandeCongeRepository.findByUtilisateurEmail(authentication.getName());
@@ -113,5 +135,12 @@ public class DemandeCongeController {
 
         return "conges/mes-demandes";
 
+    }
+    @GetMapping("/justificatif/{filename}")
+    public void telechargerJustificatif(@PathVariable String filename, HttpServletResponse response) throws IOException{
+        Path fichier = Paths.get("uploads/justificatifs").resolve(filename);
+        response.setContentType("application/octet-stream");
+        response.setHeader("Content-Disposition", "attachment; filename = "+ filename);
+        Files.copy(fichier, response.getOutputStream());
     }
 }

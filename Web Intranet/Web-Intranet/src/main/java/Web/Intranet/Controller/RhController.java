@@ -1,8 +1,10 @@
 package Web.Intranet.Controller;
 
+import Web.Intranet.model.AutorisationAbscence;
 import Web.Intranet.model.DemandeConge;
 import Web.Intranet.model.SoldeConge;
 import Web.Intranet.model.Utilisateur;
+import Web.Intranet.repository.AutorisationAbsenceRepository;
 import Web.Intranet.repository.DemandeCongeRepository;
 
 import java.io.IOException;
@@ -41,20 +43,23 @@ import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 
 
+
 @Controller
 @RequestMapping("/rh")
 public class RhController {
 
+    private final Web.Intranet.repository.AutorisationAbsenceRepository autorisationAbsenceRepository;
     private final Web.Intranet.repository.UtilisateurRepository utilisateurRepository;
     private final Web.Intranet.service.EmailService emailService;
     private final Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository;
     private final DemandeCongeRepository demandeCongeRepository;
 
-    public RhController(DemandeCongeRepository demandeCongeRepository, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository, UtilisateurRepository utilisateurRepository,EmailService emailService) {
+    public RhController(DemandeCongeRepository demandeCongeRepository, Web.Intranet.repository.SoldeCongeRepository soldeCongeRepository, UtilisateurRepository utilisateurRepository,EmailService emailService, Web.Intranet.repository.AutorisationAbsenceRepository autorisationAbsenceRepository) {
         this.demandeCongeRepository = demandeCongeRepository;
         this.soldeCongeRepository = soldeCongeRepository;
         this.emailService = emailService;
         this.utilisateurRepository = utilisateurRepository;
+        this.autorisationAbsenceRepository = autorisationAbsenceRepository;
     }
 
     @GetMapping("/en-attente")
@@ -172,5 +177,32 @@ public class RhController {
 
     document.add(table);
     document.close();
+    }
+
+    @GetMapping("/absences-en-attente")
+    public String absenceEnAttente(Model model){
+        model.addAttribute("absences", autorisationAbsenceRepository.findByStatu("en_attente"));
+        return "rh/absences-en-attente";
+    }
+
+    @PostMapping("/absences/{id}/valider")
+    public String validerAbsence(@PathVariable Long id){
+        AutorisationAbscence a = autorisationAbsenceRepository.findById(id).orElseThrow(()-> new RuntimeException("Demande Introuvable"));
+        a.setStatu("validee");
+        autorisationAbsenceRepository.save(a);
+
+        emailService.envoyerEmail(a.getUtilisateur().getEmail(), "Autorisation d'absence valide", "Bonjour"+a.getUtilisateur().getNom()+"/n/nVotre demande d'absence du"+a.getDateAbscence()+"("+a.getHeureDebut()+"-"+a.getHeureFin()+") a ete Valider");
+        return "redirect:/rh/absences-en-attente";
+    }
+
+    @PostMapping("/absences/{id}/refuser")
+    public String refuserAbsence(@PathVariable Long id, @RequestParam String cmnt){
+        AutorisationAbscence a = autorisationAbsenceRepository.findById(id).orElseThrow(()-> new RuntimeException("Demande Introuvable"));
+        a.setStatu("refusee");
+        a.setCmnt(cmnt);
+        autorisationAbsenceRepository.save(a);
+
+        emailService.envoyerEmail(a.getUtilisateur().getEmail(), "Autorisation d'absence refuse", "Bonjour"+a.getUtilisateur().getNom()+"/n/nVotre demande d'absence du"+a.getDateAbscence()+"("+a.getHeureDebut()+"-"+a.getHeureFin()+") a ete Refusee");
+        return "redirect:/rh/absences-en-attente";
     }
 }

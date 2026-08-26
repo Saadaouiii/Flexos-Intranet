@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes absences</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+            <a class="sidebar-link active" th:href="@{/absences/mes-absences}">Mes absences</a>
+            <a class="sidebar-link active" th:href="@{/absences/demande}">Autorisation d'absence</a>
+
+            <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
+                <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>
+            </div>
+
+            <div sec:authorize="hasRole('ADMIN')">
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+                <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+                <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+                <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
+            </div>
+            
+            <div sec:authorize="hasRole('RESPONSABLE_RH')">
+                <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
+                <a class="sidebar-link active" th:href="@{/rh/absences-en-attente}">Absences à traiter</a>
+
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">CO</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Mes autorisations d'absence</h1>
+                <a class="btn-primary" th:href="@{/absences/demande}">+ Nouvelle demande</a>
+            </div>
+            <table class="user-table">
+                <tr><th>Date</th><th>Début</th><th>Fin</th><th>Motif</th><th>Statut</th></tr>
+                <tr th:each="a : ${absences}">
+                    <td th:text="${a.dateAbscence}"></td>
+                    <td th:text="${a.heureDebut}"></td>
+                    <td th:text="${a.heureFin}"></td>
+                    <td th:text="${a.motif}"></td>
+                    <td><span class="status-badge status-actif" th:text="${a.statu}"></span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -76,3 +76,17 @@ CREATE TABLE IF NOT EXISTS fiche_intervention (
     FOREIGN KEY (intervention_id) REFERENCES intervention(id)
 );
 
+CREATE TABLE IF NOT EXISTS autorisation_absence (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    utilisateur_id INT,
+    date_abscence DATE NOT NULL,
+    heure_debut VARCHAR(10) NOT NULL,
+    heure_fin VARCHAR(10) NOT NULL,
+    motif VARCHAR(200),
+    statu VARCHAR(30) DEFAULT 'en_attent',
+    cmnt VARCHAR(200),
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
+);
+
+ALTER TABLE demande_conge ADD COLUMN IF NOT EXISTS piece_justificative VARCHAR(255);
+ALTER TABLE autorisation_absence ADD COLUMN IF NOT EXISTS piece_justificative VARCHAR(255);

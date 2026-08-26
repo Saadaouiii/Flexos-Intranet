@@ -31,6 +31,9 @@ public class DemandeConge {
     @Column(name = "cmnt")
     private String cmnt;
 
+    @Column(name = "piece_justificative")
+    private String pieceJustificative;
+
     public Long getId() {
         return id;
     }
@@ -93,6 +96,14 @@ public class DemandeConge {
 
     public void setCmnt(String cmnt) {
         this.cmnt = cmnt;
+    }
+
+    public String getPieceJustificative() {
+        return pieceJustificative;
+    }
+
+    public void setPieceJustificative(String pieceJustificative) {
+        this.pieceJustificative = pieceJustificative;
     }
 
     
