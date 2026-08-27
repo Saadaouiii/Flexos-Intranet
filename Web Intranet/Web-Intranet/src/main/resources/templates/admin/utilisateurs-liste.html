@@ -14,6 +14,7 @@
             <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
             <a class="sidebar-link active" th:href="@{/absences/mes-absences}">Mes absences</a>
             <a class="sidebar-link active" th:href="@{/absences/demande}">Autorisation d'absence</a>
+            <a class="sidebar-link active" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
 
             <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
                 <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>

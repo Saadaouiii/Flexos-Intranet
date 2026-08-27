@@ -143,4 +143,12 @@ public class DemandeCongeController {
         response.setHeader("Content-Disposition", "attachment; filename = "+ filename);
         Files.copy(fichier, response.getOutputStream());
     }
+
+    @GetMapping("/calendrier")
+    public String calendrierEquipe(Model model){
+        List<DemandeConge> congesValides = demandeCongeRepository.findAll().stream().filter(d-> d.getStatu().equals("validee")).collect(Collectors.toList());
+        model.addAttribute("conges", congesValides);
+        return "conges/calendrier-equipe";
+        
+    }
 }

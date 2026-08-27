@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendrier d'équipe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
+            <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+            <a class="sidebar-link active" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">CO</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Calendrier d'équipe — absences validées</h1>
+            </div>
+            <table class="user-table">
+                <tr><th>Collaborateur</th><th>Type</th><th>Début</th><th>Fin</th><th>Jours</th></tr>
+                <tr th:each="c : ${conges}">
+                    <td th:text="${c.utilisateur.nom + ' ' + c.utilisateur.prenom}"></td>
+                    <td th:text="${c.typee}"></td>
+                    <td th:text="${c.dateDebut}"></td>
+                    <td th:text="${c.dateFin}"></td>
+                    <td th:text="${c.nbrjours}"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
