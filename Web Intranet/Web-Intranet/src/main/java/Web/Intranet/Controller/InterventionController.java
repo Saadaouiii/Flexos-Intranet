@@ -17,13 +17,15 @@ import java.util.stream.Collectors;
 @Controller
 @RequestMapping("/planning")
 public class InterventionController {
+    private final Web.Intranet.service.EmailService emailService;
     private final InterventionRepository interventionRepository;
     private final UtilisateurRepository utilisateurRepository;
     
 
-    public InterventionController(InterventionRepository interventionRepository , UtilisateurRepository utilisateurRepository){
+    public InterventionController(InterventionRepository interventionRepository , UtilisateurRepository utilisateurRepository, Web.Intranet.service.EmailService emailService){
         this.interventionRepository = interventionRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.emailService = emailService;
 
     }
     @GetMapping("/nouvelle")
@@ -58,6 +60,8 @@ public class InterventionController {
 
         interventionRepository.save(i);
         System.out.println("DEBUG - Intervention sauvegardée, ID: " + i.getId());
+
+        emailService.envoyerEmail(u.getEmail(), "Nouvelle Intervention", "Bonjour "+ u.getNom()+"/n/nUne intervention chez "+ client + "a ete planifiee le "+ d);
         return "redirect:/planning";
         
 
@@ -91,5 +95,50 @@ public class InterventionController {
 
         return "planning/vue-consolidee";
     }
+
+    @GetMapping("/{id}/modifier")
+    public String showModifierForm(@PathVariable Long id, Model model){
+        Intervention intervention = interventionRepository.findById(id).orElseThrow(() -> new RuntimeException("Intervention introuvbable"));
+        model.addAttribute("intervention", intervention);
+        return "planning/intervention-modifier-form";
+    }
     
+
+    @PostMapping("/{id}/modifier")
+    public String modifierIntervention(@PathVariable Long id , @RequestParam String client, @RequestParam String lieu, @RequestParam String date, @RequestParam String creneau, @RequestParam String type, @RequestParam (required= false) String description, Model model){
+        Intervention intervention = interventionRepository.findById(id).orElseThrow(() -> new RuntimeException("INtervention Introuvable"));
+        LocalDate d = LocalDate.parse(date);
+
+        List<Intervention> existantes = interventionRepository.findByUtilisateurEmailAndDateIntervention(intervention.getUtilisateur().getEmail(), d);
+        boolean conflit = existantes.stream().anyMatch(i -> !i.getId().equals(id) && i.getCreneau() != null && i.getCreneau().equals(creneau));
+        
+        if(conflit){
+            model.addAttribute("errorMessage", "Conflit d'agenda : un creneau existe deja");
+            model.addAttribute("intervention", intervention);
+            return "planning/intervention-modifier-form";
+        }
+
+        intervention.setClient(client);
+        intervention.setLieu(lieu);
+        intervention.setDateIntervention(d);
+        intervention.setCreneau(creneau);
+        intervention.setType(type);
+        intervention.setDescript(description);
+
+        interventionRepository.save(intervention);
+
+        emailService.envoyerEmail(intervention.getUtilisateur().getEmail(), "intervention modifie", "bonjour "+intervention.getUtilisateur().getNom() + ",/n/nVotre intervention chez" + client + "le" + d + "a ete modifiee");
+        return "redirect:/planning";
+    }
+
+    @PostMapping("/{id}/annuler")
+    public String annulerIntervention(@PathVariable Long id){
+        Intervention intervention = interventionRepository.findById(id).orElseThrow(() -> new RuntimeException("Intervention introuvable"));
+
+        intervention.setStatu("annule");
+        interventionRepository.save(intervention);
+
+        emailService.envoyerEmail(intervention.getUtilisateur().getEmail(), "Interventnion annulee", "Bonjour" + intervention.getUtilisateur().getNom() + "/n/nVotre intervention de chez " + intervention.getClient() + " le "+ intervention.getDateIntervention()+ " a ete annulee" );
+        return "redirect:/planning";
+    }   
 }

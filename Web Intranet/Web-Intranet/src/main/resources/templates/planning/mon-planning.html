@@ -53,6 +53,12 @@
                     <td th:text="${i.type}"></td>
                     <td><span class="status-badge status-actif" th:text="${i.statu}"></span></td>
                  <td>
+                    <a th:if="${i.statu == 'planifiee'}" th:href="@{/planning/{id}/modifier(id=${i.id})}">Modifier</a>
+                    <form th:if="${i.statu == 'planifiee'}" th:action="@{/planning/{id}/annuler(id=${i.id})}" method="post" style="display:inline;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button type="submit" style="background:#faece7;color:#993c1d;border:none;">Annuler</button>
+                    </form>
+                    <span th:if="${i.statu == 'annulee'}" style="color:#5f5e5a;">Annulée</span>
                     <a th:if="${i.statu != 'fiche_completee'}" th:href="@{/interventions/{id}/fiche(id=${i.id})}">Remplir</a>
                     <a th:if="${i.statu == 'fiche_completee'}" th:href="@{/interventions/{id}/fiche/pdf(id=${i.id})}" target="_blank">📄 Télécharger PDF</a>
                 </td>

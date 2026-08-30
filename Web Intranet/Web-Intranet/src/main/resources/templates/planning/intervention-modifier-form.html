@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier l'intervention</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+            <a class="sidebar-link active" th:href="@{/planning}">Mon planning</a>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">IN</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="centered-page">
+                <div class="container">
+                    <div class="form-box">
+                        <div th:if="${errorMessage}" style="color: red; margin-bottom: 12px;">
+                            <p th:text="${errorMessage}"></p>
+                        </div>
+                        <h2>Modifier l'intervention</h2>
+                        <form th:action="@{/planning/{id}/modifier(id=${intervention.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                            <label>Client</label>
+                            <input type="text" name="client" th:value="${intervention.client}" required>
+
+                            <label>Lieu</label>
+                            <input type="text" name="lieu" th:value="${intervention.lieu}" required>
+
+                            <label>Date</label>
+                            <input type="date" name="date" th:value="${intervention.dateIntervention}" required>
+
+                            <label>Créneau</label>
+                            <select name="creneau">
+                                <option value="matin" th:selected="${intervention.creneau == 'matin'}">Matin</option>
+                                <option value="apres-midi" th:selected="${intervention.creneau == 'apres-midi'}">Après-midi</option>
+                            </select>
+
+                            <label>Type d'intervention</label>
+                            <input type="text" name="type" th:value="${intervention.type}">
+
+                            <label>Description</label>
+                            <input type="text" name="description" th:value="${intervention.descript}">
+
+                            <button type="submit">Enregistrer les modifications</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
