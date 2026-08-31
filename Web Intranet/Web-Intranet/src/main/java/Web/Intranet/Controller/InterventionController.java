@@ -4,6 +4,8 @@ import Web.Intranet.model.Intervention;
 import Web.Intranet.model.Utilisateur;
 import Web.Intranet.repository.InterventionRepository;
 import Web.Intranet.repository.UtilisateurRepository;
+
+import org.springframework.cglib.core.Local;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -68,9 +70,38 @@ public class InterventionController {
     }
 
     @GetMapping
-    public String monPlanning( Model model, Authentication authentication){
-        model.addAttribute("interventions",
-    interventionRepository.findByUtilisateurEmail(authentication.getName()));
+    public String monPlanning( Model model, Authentication authentication, @RequestParam(required = false) String statu, @RequestParam(required = false) String client, @RequestParam(required = false) String typeIntervention, @RequestParam(required = false) String dateDebut, @RequestParam(required = false) String dateFin ){
+        List<Intervention> interventions = interventionRepository.findByUtilisateurEmail(authentication.getName());
+        if(statu != null && !statu.isEmpty()){
+            interventions = interventions.stream().filter(i -> i.getStatu().equals(statu)).collect(Collectors.toList());
+        }
+
+        if(client != null && !client.isEmpty()){
+            interventions = interventions.stream().filter(i -> i.getClient()!=null && i.getClient().toLowerCase().contains(client.toLowerCase())).collect(Collectors.toList());
+
+        }
+
+        if (typeIntervention != null && !typeIntervention.isEmpty()) {
+            interventions = interventions.stream().filter( i -> i.getClient() != null && i.getType().equals(typeIntervention)).collect(Collectors.toList());
+        }
+
+        if(dateDebut != null && !dateDebut.isEmpty()){
+            LocalDate debut = LocalDate.parse(dateDebut);
+            interventions = interventions.stream().filter(i -> !i.getDateIntervention().isBefore(debut)).collect(Collectors.toList());
+        }
+
+        if(dateFin != null && !dateFin.isEmpty()){
+            LocalDate fin = LocalDate.parse(dateFin);
+            interventions = interventions.stream().filter(i -> !i.getDateIntervention().isAfter(fin)).collect(Collectors.toList());
+        }
+        
+        model.addAttribute("interventions", interventions);
+        model.addAttribute("filtreStatut", statu);
+        model.addAttribute("filtreClient", client);
+        model.addAttribute("filtreType", typeIntervention);
+        model.addAttribute("filterDateDebut", dateDebut);
+        model.addAttribute("filtreDateFin", dateFin);
+
         return "planning/mon-planning";
     }
 

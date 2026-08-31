@@ -43,6 +43,35 @@
                 <h1>Mon planning</h1>
                 <a class="btn-primary" th:href="@{/planning/nouvelle}">+ Planifier une intervention</a>
             </div>
+            <form method="get" th:action="@{/planning}" style="display:flex; gap:12px; align-items:end; margin-bottom:20px; background:white; padding:16px; border-radius:10px; border:1px solid #e0dfd9; flex-wrap:wrap;">
+                <div>
+                    <label style="font-size:13px;">Statut</label>
+                    <select name="statut">
+                        <option value="">Tous</option>
+                        <option value="planifiee" th:selected="${filtreStatut == 'planifiee'}">Planifiée</option>
+                        <option value="fiche_completee" th:selected="${filtreStatut == 'fiche_completee'}">Fiche complétée</option>
+                        <option value="annulee" th:selected="${filtreStatut == 'annulee'}">Annulée</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:13px;">Client</label>
+                    <input type="text" name="client" th:value="${filtreClient}" placeholder="nom du client">
+                </div>
+                <div>
+                    <label style="font-size:13px;">Type</label>
+                    <input type="text" name="typeIntervention" th:value="${filtreType}">
+                </div>
+                <div>
+                    <label style="font-size:13px;">À partir du</label>
+                    <input type="date" name="dateDebut" th:value="${filtreDateDebut}">
+                </div>
+                <div>
+                    <label style="font-size:13px;">Jusqu'au</label>
+                    <input type="date" name="dateFin" th:value="${filtreDateFin}">
+                </div>
+                <button type="submit" class="btn-primary" style="height:36px; padding:0 20px;">Filtrer</button>
+                <a th:href="@{/planning}" style="align-self:center; font-size:13px; color:#5f5e5a;">Réinitialiser</a>
+            </form>
             <table class="user-table">
                 <tr><th>Client</th><th>Lieu</th><th>Date</th><th>Créneau</th><th>Type</th><th>Statut</th><th>Fiche</th></tr>
                 <tr th:each="i : ${interventions}">
