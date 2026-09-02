@@ -12,9 +12,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
+
+import org.springframework.web.bind.annotation.ResponseBody;
+import java.util.HashMap;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/planning")
@@ -172,4 +178,36 @@ public class InterventionController {
         emailService.envoyerEmail(intervention.getUtilisateur().getEmail(), "Interventnion annulee", "Bonjour" + intervention.getUtilisateur().getNom() + "/n/nVotre intervention de chez " + intervention.getClient() + " le "+ intervention.getDateIntervention()+ " a ete annulee" );
         return "redirect:/planning";
     }   
+
+    @GetMapping("/api/events")
+    @ResponseBody
+    public List <Map<String, Object>> getEvents(Authentication authentication){
+        List<Intervention> interventions = interventionRepository.findByUtilisateurEmail(authentication.getName());
+        return interventions.stream().map(i -> {Map<String, Object> event = new HashMap<>(); event.put("id", i.getId()); event.put("tiitle", i.getClient() + "-"+ i.getType()); event.put("start", i.getDateIntervention().toString());
+            String couleur;
+            switch (i.getStatu()) {
+                case "fiche_completee":
+                    couleur = "#085041";
+                    break;
+                case "annulee" : 
+                    couleur ="#993c1d";
+                    break;
+            
+                default:
+                    couleur = "#c0392b";
+                    break;
+            }
+            event.put("couleur", couleur);
+            return event;
+        }).collect(Collectors.toList());
+    }
+
+    @GetMapping("/calendrier")
+    public String calendrier(){
+        return "planning/calendrier";
+        
+    }
+
+
 }
+

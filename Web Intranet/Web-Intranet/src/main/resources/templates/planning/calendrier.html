@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendrier des interventions</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.js"></script>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+            <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
+            <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+            <a class="sidebar-link" th:href="@{/planning}">Mon planning (liste)</a>
+            <a class="sidebar-link active" th:href="@{/planning/calendrier}">Calendrier</a>
+            <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
+                <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">IN</div>
+                <span sec:authentication="name"></span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Calendrier de mes interventions</h1>
+            </div>
+            <div id="calendar" style="background:white; padding:20px; border-radius:10px; border:1px solid #e0dfd9;"></div>
+        </div>
+    </div>
+
+    
+</body>
+<script th:src="@{/test/test.js}" defer></script>
+</html>

@@ -19,3 +19,19 @@ function verifMdp(){
     errorElemnt.style.display = "none";
     return true;
 }
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: /*[[@{/planning/api/events}]]*/ '/planning/api/events',
+        height: 650
+    });
+    calendar.render();
+});
