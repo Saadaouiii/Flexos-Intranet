@@ -5,6 +5,7 @@ import Web.Intranet.model.Intervention;
 import Web.Intranet.repository.FicheInterventionRepository;
 import Web.Intranet.repository.InterventionRepository;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,8 +20,12 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.ByteArrayOutputStream;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
+
 
 @Controller
 @RequestMapping("/interventions")
@@ -148,5 +153,12 @@ public class FicheInterventionController {
         return out.toByteArray();
 
 
+    }
+
+    @GetMapping("/archives")
+    public String listeFiches(Model model, Authentication authentication){
+        List<FicheIntervention> fiches = ficheInterventionRepository.findAll().stream().filter(f -> f.getIntervention().getUtilisateur().getEmail().equals(authentication.getName())).collect(Collectors.toList());
+        model.addAttribute("fiches", fiches);
+        return "fiche/archives";
     }
 }

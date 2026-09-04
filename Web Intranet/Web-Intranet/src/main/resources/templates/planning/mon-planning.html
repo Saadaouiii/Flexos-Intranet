@@ -9,32 +9,34 @@
     <div class="layout">
         <div class="sidebar">
             <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+
             <a class="sidebar-link" th:href="@{/dashboard}">Tableau de bord</a>
             <a class="sidebar-link" th:href="@{/conges/demande}">Demande de congé</a>
             <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
-            <a class="sidebar-link active" th:href="@{/absences/mes-absences}">Mes absences</a>
-            <a class="sidebar-link active" th:href="@{/absences/demande}">Autorisation d'absence</a>
-            <a class="sidebar-link active" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
+            <a class="sidebar-link" th:href="@{/absences/demande}">Autorisation d'absence</a>
+            <a class="sidebar-link" th:href="@{/absences/mes-absences}">Mes absences</a>
+            <a class="sidebar-link" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
+            <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+            <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
+            <a class="sidebar-link" th:href="@{/planning/calendrier}">Calendrier interventions</a>
+            <a class="sidebar-link" th:href="@{/interventions/archives}">Fiches archivées</a>
 
             <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
                 <a class="sidebar-link" th:href="@{/planning/consolide}">Planning consolidé</a>
             </div>
 
+            <div sec:authorize="hasRole('RESPONSABLE_RH')">
+                <a class="sidebar-link" th:href="@{/rh/en-attente}">Congés à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/absences-en-attente}">Absences à traiter</a>
+                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
+            </div>
+
             <div sec:authorize="hasRole('ADMIN')">
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
-                <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
-                <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
-            </div>
-            
-            <div sec:authorize="hasRole('RESPONSABLE_RH')">
-                <a class="sidebar-link" th:href="@{/rh/en-attente}">Demandes à traiter</a>
-                <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
-                <a class="sidebar-link active" th:href="@{/rh/absences-en-attente}">Absences à traiter</a>
             </div>
 
             <div class="sidebar-footer">
-                <div class="sidebar-avatar">AD</div>
                 <span sec:authentication="name"></span>
             </div>
         </div>
