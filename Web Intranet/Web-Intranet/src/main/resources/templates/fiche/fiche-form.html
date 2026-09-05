@@ -54,17 +54,18 @@
                             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
                             <label>Description des travaux réalisés</label>
-                            <input type="text" name="descriptionTravaux" required>
+                            <input type="text" name="descriptionTravaux" th:value="${fiche != null ? fiche.descriptionTravaux : ''}" required>
 
                             <label>Matériel / pièces utilisés</label>
-                            <input type="text" name="materiel">
+                            <input type="text" name="materiel" th:value="${fiche != null ? fiche.materiel : ''}">
 
                             <label>Signature intervenant (nom)</label>
-                            <input type="text" name="signatureIntervenant" required>
+                            <input type="text" name="signatureIntervenant"th:value="${fiche != null ? fiche.signatureIntervenant : ''}" required >
 
                             <label>Signature client (nom)</label>
-                            <input type="text" name="signatureClient" required>
+                            <input type="text" name="signatureClient" th:value="${fiche != null ? fiche.signatureClient : ''}" required>
 
+                            <button type="submit" formaction="#" th:formaction ="@{/interventions/{id}/fiche/brouillon(id = ${intervention.id})}" formnovalidate>Enregistre Brouillon</button>
                             <button type="submit">Valider la fiche</button>
                         </form>
                     </div>

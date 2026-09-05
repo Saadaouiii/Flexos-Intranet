@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <div th:fragment="sidebar(page)" class="sidebar">
+        <p class="sidebar-brand">Flexos<span>Tunisie</span></p>
+
+        <a class="sidebar-link" th:classappend="${page == 'dashboard'} ? ' active'" th:href="@{/dashboard}">Tableau de bord</a>
+        <a class="sidebar-link" th:classappend="${page == 'conge-demande'} ? ' active'" th:href="@{/conges/demande}">Demande de congé</a>
+        <a class="sidebar-link" th:classappend="${page == 'mes-demandes'} ? ' active'" th:href="@{/conges/mes-demandes}">Mes demandes</a>
+        <a class="sidebar-link" th:classappend="${page == 'absence-demande'} ? ' active'" th:href="@{/absences/demande}">Autorisation d'absence</a>
+        <a class="sidebar-link" th:classappend="${page == 'mes-absences'} ? ' active'" th:href="@{/absences/mes-absences}">Mes absences</a>
+        <a class="sidebar-link" th:classappend="${page == 'calendrier-equipe'} ? ' active'" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
+        <a class="sidebar-link" th:classappend="${page == 'planning-nouvelle'} ? ' active'" th:href="@{/planning/nouvelle}">Planifier intervention</a>
+        <a class="sidebar-link" th:classappend="${page == 'mon-planning'} ? ' active'" th:href="@{/planning}">Mon planning</a>
+        <a class="sidebar-link" th:classappend="${page == 'planning-calendrier'} ? ' active'" th:href="@{/planning/calendrier}">Calendrier interventions</a>
+        <a class="sidebar-link" th:classappend="${page == 'fiches-archives'} ? ' active'" th:href="@{/interventions/archives}">Fiches archivées</a>
+
+        <div sec:authorize="hasRole('RESPONSABLE_PLANNING')">
+            <a class="sidebar-link" th:classappend="${page == 'planning-consolide'} ? ' active'" th:href="@{/planning/consolide}">Planning consolidé</a>
+        </div>
+
+        <div sec:authorize="hasRole('RESPONSABLE_RH')">
+            <a class="sidebar-link" th:classappend="${page == 'rh-conges'} ? ' active'" th:href="@{/rh/en-attente}">Congés à traiter</a>
+            <a class="sidebar-link" th:classappend="${page == 'rh-absences'} ? ' active'" th:href="@{/rh/absences-en-attente}">Absences à traiter</a>
+            <a class="sidebar-link" th:classappend="${page == 'rh-dashboard'} ? ' active'" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
+        </div>
+
+        <div sec:authorize="hasRole('ADMIN')">
+            <a class="sidebar-link" th:classappend="${page == 'admin-nouveau'} ? ' active'" th:href="@{/admin/utilisateurs/nouveau}">Créer un utilisateur</a>
+            <a class="sidebar-link" th:classappend="${page == 'admin-liste'} ? ' active'" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <span sec:authentication="name"></span>
+        </div>
+    </div>
+</body>
+</html>

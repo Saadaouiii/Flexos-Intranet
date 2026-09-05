@@ -15,7 +15,7 @@
             <a class="sidebar-link" th:href="@{/conges/mes-demandes}">Mes demandes</a>
             <a class="sidebar-link" th:href="@{/absences/demande}">Autorisation d'absence</a>
             <a class="sidebar-link" th:href="@{/absences/mes-absences}">Mes absences</a>
-            
+            <a class="sidebar-link" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
             <a class="sidebar-link" th:href="@{/planning/nouvelle}">Planifier intervention</a>
             <a class="sidebar-link" th:href="@{/planning}">Mon planning</a>
             <a class="sidebar-link" th:href="@{/planning/calendrier}">Calendrier interventions</a>
@@ -29,7 +29,6 @@
                 <a class="sidebar-link" th:href="@{/rh/en-attente}">Congés à traiter</a>
                 <a class="sidebar-link" th:href="@{/rh/absences-en-attente}">Absences à traiter</a>
                 <a class="sidebar-link" th:href="@{/rh/tableau-de-bord}">Tableau de bord RH</a>
-                <a class="sidebar-link" th:href="@{/conges/calendrier}">Calendrier d'équipe</a>
             </div>
 
             <div sec:authorize="hasRole('ADMIN')">

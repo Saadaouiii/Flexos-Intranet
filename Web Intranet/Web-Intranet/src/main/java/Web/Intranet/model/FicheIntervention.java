@@ -29,6 +29,9 @@ public class FicheIntervention {
     @Column(name = "signature_client")
     private String signatureClient;
 
+    @Column (name = "statu")
+    private  String statu;
+
     public Long getId() { return id; }
     public Intervention getIntervention() { return intervention; }
     public void setIntervention(Intervention intervention) { this.intervention = intervention; }
@@ -42,4 +45,6 @@ public class FicheIntervention {
     public void setSignatureIntervenant(String s) { this.signatureIntervenant = s; }
     public String getSignatureClient() { return signatureClient; }
     public void setSignatureClient(String s) { this.signatureClient = s; }
+    public String getStatu() {return statu;}
+    public void  setStatu(String statu){this.statu = statu;}
 }

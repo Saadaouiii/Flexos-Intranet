@@ -90,3 +90,4 @@ CREATE TABLE IF NOT EXISTS autorisation_absence (
 
 ALTER TABLE demande_conge ADD COLUMN IF NOT EXISTS piece_justificative VARCHAR(255);
 ALTER TABLE autorisation_absence ADD COLUMN IF NOT EXISTS piece_justificative VARCHAR(255);
+ALTER TABLE fiche_intervention ADD COLUMN IF NOT EXISTS statu VARCHAR(30) DEFAULT 'brouillon';

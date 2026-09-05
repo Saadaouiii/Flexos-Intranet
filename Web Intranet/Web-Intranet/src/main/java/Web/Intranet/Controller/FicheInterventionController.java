@@ -5,6 +5,7 @@ import Web.Intranet.model.Intervention;
 import Web.Intranet.repository.FicheInterventionRepository;
 import Web.Intranet.repository.InterventionRepository;
 
+import org.springframework.cglib.core.Local;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -47,7 +48,12 @@ public class FicheInterventionController {
     public String showForm(@PathVariable Long id, Model model) {
         Intervention intervention = interventionRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Intervention introuvable"));
+
+        FicheIntervention brouillon = ficheInterventionRepository.findByInterventionId(id).orElse(null);
+
         model.addAttribute("intervention", intervention);
+        model.addAttribute("fiche",brouillon);
+
         return "fiche/fiche-form";
     }
 
@@ -68,6 +74,7 @@ public class FicheInterventionController {
         fiche.setMateriel(materiel);
         fiche.setSignatureIntervenant(signatureIntervenant);
         fiche.setSignatureClient(signatureClient);
+        fiche.setStatu("validee");
 
         ficheInterventionRepository.save(fiche);
 
@@ -86,6 +93,24 @@ public class FicheInterventionController {
         return "redirect:/planning";
 
 
+    }
+
+    @PostMapping("/{id}/fiche/brouillon")
+    public  String enregistrerBrouillon(@PathVariable Long id, @RequestParam (required = false) String descriptionTravaux, @RequestParam (required = false) String materiel, @RequestParam (required = false) String signatureIntervenant, @RequestParam (required = false) String signatureClient){
+        Intervention intervention = interventionRepository.findById(id).orElseThrow(() -> new RuntimeException("Intervention introuvable"));
+
+        FicheIntervention fiche = ficheInterventionRepository.findByInterventionId(id).orElse(new FicheIntervention());
+
+        fiche.setIntervention(intervention);
+        fiche.setDateReelle(LocalDate.now());
+        fiche.setDescriptionTravaux(descriptionTravaux);
+        fiche.setMateriel(materiel);
+        fiche.setSignatureClient(signatureClient);  
+        fiche.setSignatureIntervenant(signatureIntervenant);
+        fiche.setStatu("brouillon");
+
+        ficheInterventionRepository.save(fiche);
+        return "redirect:/planning";
     }
 
     private void addLigne(Document document, String label, Object value, Font labelFont, Font valueFont) {
@@ -110,7 +135,7 @@ public class FicheInterventionController {
 
         byte[] pdfBytes = genererPdfBytes(intervention, fiche);
 
-        response.setContentType("application/pd");
+        response.setContentType("application/pdf");
         response.setHeader("Content-Disposition", "inline; filename=fiche_intervention_"+ id +".pdf");
         response.getOutputStream().write(pdfBytes);
         response.getOutputStream().flush();
@@ -147,7 +172,10 @@ public class FicheInterventionController {
 
         document.add(new Paragraph(" "));
         document.add(new Paragraph(" "));
-        addLigne(document, "signature intervenant ; ", fiche.getSignatureIntervenant(), labelFont, valueFont);
+        addLigne(document, "signature intervenant : ", fiche.getSignatureIntervenant(), labelFont, valueFont);
+        document.add(new Paragraph(" "));
+        document.add(new Paragraph(" "));
+        addLigne(document, "Client : ", fiche.getSignatureClient(), labelFont, valueFont);
 
         document.close();
         return out.toByteArray();
