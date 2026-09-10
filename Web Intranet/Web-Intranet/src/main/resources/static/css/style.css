@@ -279,3 +279,37 @@ p a:hover {
     background-color: #f1efe8;
     color: #5f5e5a;
 }
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 14px 12px;
+    border-top: 1px solid #e0dfd9;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-user-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #fd0000;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 0;
+    width: fit-content;
+    margin: 2px;
+}
+
+.logout-link:hover {
+    color: #993c1d;
+}

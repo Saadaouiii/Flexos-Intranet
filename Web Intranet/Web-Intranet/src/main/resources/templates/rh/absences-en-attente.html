@@ -29,8 +29,11 @@
                 <a class="sidebar-link" th:href="@{/admin/utilisateurs}">Liste des utilisateurs</a>
             </div>
             <div class="sidebar-footer">
-                <div class="sidebar-avatar">RH</div>
                 <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="margin-left:auto;"></br>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="logout-link">Déconnexion</button>
+                </form>
             </div>
         </div>
 

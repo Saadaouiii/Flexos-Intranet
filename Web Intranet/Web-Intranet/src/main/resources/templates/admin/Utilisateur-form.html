@@ -39,6 +39,10 @@
 
             <div class="sidebar-footer">
                 <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="margin-left:auto;"></br>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="logout-link">Déconnexion</button>
+                </form>
             </div>
         </div>
 
